@@ -1,0 +1,27 @@
+.react-calendar {
+  width: 700px;
+  max-width: 90%;
+}
+
+.react-calendar__tile {
+  height: 80px;
+  overflow: hidden;
+}
+
+.calendar-task {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.calendar-high {
+  color: red;
+}
+
+.calendar-medium {
+  color: orange;
+}
+
+.calendar-low {
+  color: green;
+}

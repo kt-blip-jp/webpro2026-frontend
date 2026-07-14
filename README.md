@@ -1,75 +1,73 @@
-# React + TypeScript + Vite
+# Task Manager Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript を用いて作成したタスク管理アプリのフロントエンドです。
 
-Currently, two official plugins are available:
+## 概要
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+このアプリは、タスクの登録・編集・削除・分析を行える
+Webアプリケーションです。
 
-## React Compiler
+バックエンド(API)と通信し、
+PostgreSQLに保存されたタスクを管理できます。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 主な機能
 
-## Expanding the ESLint configuration
+- タスクの追加
+- タスクの編集
+- タスクの削除
+- タスク検索
+- 完了済みタスク表示
+- 優先度表示
+- 期限間近の表示
+- タスク詳細ポップアップ
+- 分析画面（円グラフ）
+- カレンダー表示
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 使用技術
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Vite
+- React Calendar
+- Recharts
+- Fetch API
+- Render
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 画面イメージ
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### ホーム画面
 
+<img width="419" height="524" alt="image" src="https://github.com/user-attachments/assets/5213e639-df34-4c38-9a22-5a2a1fa40241" />
+
+### 分析画面
+
+<img width="404" height="539" alt="image" src="https://github.com/user-attachments/assets/1fa52053-cb00-4c7b-aa32-ccc78f49b515" />
+
+### カレンダー画面
+
+<img width="959" height="497" alt="スクリーンショット 2026-07-14 111007" src="https://github.com/user-attachments/assets/1c650836-ff5a-415e-b8c0-e1867e336b4c" />
+
+各タスクボタンを押すと、ポップアップで詳細が確認できます。
+
+<img width="959" height="495" alt="スクリーンショット 2026-07-14 111020" src="https://github.com/user-attachments/assets/ffbcc90c-e035-4f1e-a9d6-8d38239e9a55" />
+
+## 起動方法
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## バックエンド
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+バックエンドはExpress + TypeScriptで実装しています。
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+https://github.com/kt-blip-jp/webpro2026
 
+## システム構成
+
+```mermaid
+flowchart LR
+A[React] --> B[Express API]
+B --> C[(PostgreSQL)]
 ```

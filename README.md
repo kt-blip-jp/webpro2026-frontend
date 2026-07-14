@@ -10,6 +10,9 @@ Webアプリケーションです。
 バックエンド(API)と通信し、
 PostgreSQLに保存されたタスクを管理できます。
 
+Renderにデプロイ済みです。以下のページで、Webアプリケーションとして実際に利用できます。立ち上げに数秒ほど時間を要します。
+https://webpro2026-frontend.onrender.com/
+
 ## 主な機能
 
 - タスクの追加
@@ -60,7 +63,7 @@ npm run dev
 
 ## バックエンド
 
-バックエンドはExpress + TypeScriptで実装しています。
+バックエンドはExpress + TypeScriptで実装しています。詳細は以下のgithubに公開しています。
 
 https://github.com/kt-blip-jp/webpro2026
 
